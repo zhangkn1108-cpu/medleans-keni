@@ -1,0 +1,1 @@
+User has a custom MCP server 'bacteria-tracker' configured in ~/.hermes/config.yaml for video tracking tasks. It's located at /home/WanyingTan/SR-TOD/tools/mcp_bridge.py and runs via /home/WanyingTan/anaconda3/envs/mcp_env/bin/python. When user asks about video tracking or MCP tools, I should check this configuration.
