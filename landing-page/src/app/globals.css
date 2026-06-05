@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@layer base {
+  * {
+    @apply border-black/[0.06] dark:border-white/[0.06];
+  }
+
+  body {
+    @apply bg-surface-50 text-surface-900 antialiased dark:bg-surface-950 dark:text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-primary-500/20 text-primary-700 dark:text-primary-300;
+  }
+
+  /* Smooth theme transition */
+  *,
+  *::before,
+  *::after {
+    @apply transition-colors duration-300 ease-out;
+  }
+
+  body,
+  section,
+  div,
+  nav,
+  header,
+  footer {
+    transition: background-color 0.3s ease-out, border-color 0.3s ease-out, box-shadow 0.3s ease-out;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-surface-900 dark:text-white;
+  }
+
+  p {
+    @apply text-surface-600 dark:text-white/40;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl bg-white/60 border border-white/50 shadow-light-glow dark:bg-white/[0.04] dark:border-white/[0.06] dark:shadow-inner;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-xl bg-white/80 border border-white/70 shadow-lg dark:bg-white/[0.08] dark:border-white/[0.08] dark:shadow-inner;
+  }
+
+  .glass-glow {
+    @apply backdrop-blur-xl bg-white/60 border border-primary-400/30 shadow-glow dark:bg-white/[0.04] dark:border-primary-400/20 dark:shadow-glow;
+  }
+
+  /* Light mode glass (more subtle) */
+  .glass-light {
+    @apply backdrop-blur-xl bg-white/40 border border-white/60 shadow-light-glow;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-primary-500 to-accent-500 dark:from-white dark:via-primary-300 dark:to-accent-400;
+  }
+
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary-600 via-primary-500 to-accent-500 dark:from-primary-300 dark:via-primary-400 dark:to-accent-400;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(77,166,255,0.3), rgba(126,247,231,0.1), rgba(123,140,255,0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Light mode gradient border */
+  .gradient-border-light::before {
+    background: linear-gradient(135deg, rgba(77,166,255,0.4), rgba(126,247,231,0.2), rgba(123,140,255,0.4));
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .dark .grid-lines {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(77, 166, 255, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(77, 166, 255, 0.4);
+}
+
+/* Animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* Light mode soft blue grid background */
+.light .grid-bg-light {
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
